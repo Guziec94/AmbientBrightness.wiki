@@ -11,16 +11,20 @@
 dotnet run -c Release
 ```
 
-## Single-file publish
+## Single-file publish (self-contained)
+Official releases are built self-contained so end users do not need .NET 8 installed:
+
 Windows:
 ```bash
-dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
 ```
 
 Linux:
 ```bash
-dotnet publish -c Release -r linux-x64 --self-contained false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
 ```
+
+*(Pass `--self-contained false` instead if you want a smaller binary requiring .NET 8 Desktop Runtime.)*
 
 ## Unit tests
 ```bash
